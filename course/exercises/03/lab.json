@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Chunking compared",
+  "description": "Cut an invented hotel's long documents into fixed-size chunks, fixed-size chunks with overlap and sections, and compare them with BM25 on whether each question's answer lands whole in a chunk near the top, and how many words each passes on.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement fixed_size_chunks, section_chunks, contains_answer, measure and choose in main.py, then run the tests."
+}

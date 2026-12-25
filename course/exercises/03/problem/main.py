@@ -1,0 +1,109 @@
+"""Lesson 3: cut long documents into chunks in three ways, and compare them on whether the answer lands in one chunk.
+
+Run it with `python main.py`. It needs no model and no network: chunks are found with the course's BM25 search.
+Every document and question is invented.
+"""
+
+from collections.abc import Callable
+
+from course_support.handbook import CHUNK_QUESTIONS, LONG_DOCUMENTS
+from course_support.retrieval import TOP_K, bm25_search
+
+# Fixed-size chunks hold CHUNK_WORDS words. A choice: about two sentences of these documents, small enough to point
+# at one answer, large enough to hold a whole one.
+CHUNK_WORDS = 30
+# How many words each fixed-size chunk repeats from the one before. A choice: a third of a chunk, enough to hold an
+# answer of up to ten words whole on one side of every cut.
+OVERLAP_WORDS = 10
+# The longest chunk that section chunking keeps; a longer section is cut into fixed-size pieces of this length. A
+# choice: the longest section of these documents, 79 words, fits, so here no section is cut.
+SECTION_MAX_WORDS = 80
+# The most words, on average, that a strategy may pass on with its top chunks. A choice: lesson 5 puts the top
+# chunks in a prompt for a small local model, which answers faster, and loses its way less, with a short prompt.
+WORD_BUDGET = 150
+
+
+def words_of(text: str) -> list[str]:
+    """The words of `text`, split on spaces and new lines, without the "##" marks that start a heading."""
+    return [word for word in text.split() if word != "##"]
+
+
+def fixed_size_chunks(text: str, size: int = CHUNK_WORDS, overlap: int = 0) -> list[str]:
+    """Cut the words of `text` (`words_of`) into chunks of `size` words, each repeating `overlap` words of the last.
+
+    Each chunk is its words joined by single spaces. The first starts at word 0, and each next one starts
+    `size - overlap` words later; the last one may be shorter, and stops at the end of the text. Text with no words
+    gives []. Raise `ValueError("size must be at least 1 and overlap between 0 and size - 1")` otherwise.
+    """
+    raise NotImplementedError("Not implemented: fixed_size_chunks")
+
+
+def section_chunks(text: str, max_words: int = SECTION_MAX_WORDS) -> list[str]:
+    """Cut `text` at its headings: one chunk per section, the heading and its paragraphs, words joined by spaces.
+
+    A section starts at a line that begins with "## " and runs to the next one. Text before the first heading is a
+    section of its own, if it has any words. A section longer than `max_words` words is cut with
+    `fixed_size_chunks(section, max_words)`, with no overlap.
+    """
+    raise NotImplementedError("Not implemented: section_chunks")
+
+
+def contains_answer(chunk: str, answer: str) -> bool:
+    """True when `chunk` holds the words of `answer` whole and in order, ignoring capital letters and extra spaces."""
+    raise NotImplementedError("Not implemented: contains_answer")
+
+
+def measure(chunks: list[tuple[str, str]], questions: list[tuple[str, str]], k: int = TOP_K) -> dict:
+    """Search `chunks`, a list of (id, text), for each question with `bm25_search`, and look at the top `k` chunks.
+
+    Return {"hit_rate": the share of questions whose top k hold a chunk that contains the answer, "first": the share
+    whose first chunk contains it, "words": the average number of words in the top k chunks, over the questions}.
+    With no questions, all three are 0.0.
+    """
+    raise NotImplementedError("Not implemented: measure")
+
+
+def choose(results: dict[str, dict], budget: float = WORD_BUDGET) -> str | None:
+    """Return the name of the strategy to keep, from {name: {"hit_rate": ..., "words": ...}}, or None.
+
+    Only strategies whose "words" is at most `budget` count. Among them, keep the highest hit rate; when two are
+    equal, the one with fewer words. When none fits the budget, return None.
+    """
+    raise NotImplementedError("Not implemented: choose")
+
+
+# The ways to cut a document, each a function from its text to its chunks.
+STRATEGIES: dict[str, Callable[[str], list[str]]] = {
+    "whole documents": lambda text: [" ".join(words_of(text))],
+    f"fixed {CHUNK_WORDS} words": lambda text: fixed_size_chunks(text, CHUNK_WORDS),
+    f"fixed {CHUNK_WORDS} words, overlap {OVERLAP_WORDS}": lambda text: fixed_size_chunks(
+        text, CHUNK_WORDS, OVERLAP_WORDS
+    ),
+    "sections": lambda text: section_chunks(text, SECTION_MAX_WORDS),
+}
+
+
+def chunk_all(strategy: Callable[[str], list[str]]) -> list[tuple[str, str]]:
+    """Cut every long document with `strategy`, and give each chunk an id such as "spa-2" (the document, its place)."""
+    return [
+        (f"{doc_id}-{place}", chunk)
+        for doc_id, _, text in LONG_DOCUMENTS
+        for place, chunk in enumerate(strategy(text), start=1)
+    ]
+
+
+def main() -> None:
+    print(f"{len(LONG_DOCUMENTS)} documents, {len(CHUNK_QUESTIONS)} questions, top {TOP_K} chunks per question\n")
+    print(f"{'strategy':28}{'chunks':>7}{'in first':>10}{f'in top {TOP_K}':>10}{'words sent':>12}")
+    results = {}
+    for name, strategy in STRATEGIES.items():
+        chunks = chunk_all(strategy)
+        results[name] = measure(chunks, CHUNK_QUESTIONS)
+        found = results[name]
+        print(f"{name:28}{len(chunks):>7}{found['first']:>10.0%}{found['hit_rate']:>10.0%}{found['words']:>12.0f}")
+    keep = choose(results)
+    print(f"\nKeep: {keep or 'none'}, the best answer rate within {WORD_BUDGET} words.")
+
+
+if __name__ == "__main__":
+    main()

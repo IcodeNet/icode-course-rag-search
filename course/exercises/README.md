@@ -29,7 +29,7 @@ A business keeps what it knows in documents, and the answer to a question is usu
 
 None of them is required first.
 
-**Before you start:** you need simple Python. Every document and question in the course is invented, and everything runs on your own computer at no cost. The first step, **Start here**, explains all of this with an example.
+**Before you start:** you need simple Python. Every document and question in the course is invented, and everything runs on your own computer at no cost. The tests use the course's stand-in for embeddings and need no model. The first step, **Start here**, explains all of this with an example.
 
 **Not sure what is set up?** Run `npm run help` in the `course` folder. It shows what is done, explains each step and gives the next command. It changes nothing.
 
