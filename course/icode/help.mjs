@@ -62,7 +62,7 @@ export async function steps({ root, run = spawnSync, fetchImpl = fetch, node = p
   const pytest = [join(root, ".venv", "bin", "pytest"), join(root, ".venv", "Scripts", "pytest.exe")];
   const installed = exists(join(root, ".icode/engine/package.json")) && (!pkg.scripts["setup:python"] || pytest.some((path) => exists(path)));
   list.push({ title: "The course's own files", state: installed ? "done" : "to do", why: "One command downloads the workshop and the packages into this course's folder. It takes a few minutes, once.", command: "npm run setup" });
-  const model = pkg.config?.localModel;
+  const model = pkg.config?.embeddingModel;
   if (pkg.scripts["local-model"] && model) {
     const models = await ollamaModels(fetchImpl);
     const ready = Boolean(models?.includes(model.includes(":") ? model : `${model}:latest`));

@@ -9,7 +9,7 @@
       "title": "Python",
       "language": "Python",
       "runtime": "python",
-      "description": "Python 3.12 or later with pytest. Lessons run on invented documents, offline, at no cost.",
+      "description": "Python 3.12 or later with pytest and numpy. Lessons run on invented documents with a stand-in for embeddings, and an optional free local embedding model, offline, at no cost.",
       "setup": "setup:python",
       "doctor": "doctor:python",
       "requires": {
@@ -42,6 +42,27 @@
           "title": "Keyword search and BM25, by hand",
           "steps": [
             "01"
+          ]
+        },
+        {
+          "id": "local-embeddings",
+          "title": "Free local embeddings and similarity",
+          "steps": [
+            "02"
+          ]
+        },
+        {
+          "id": "chunking-compared",
+          "title": "Chunking compared",
+          "steps": [
+            "03"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "10"
           ]
         }
       ]

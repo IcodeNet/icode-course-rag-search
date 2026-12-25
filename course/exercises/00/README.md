@@ -8,7 +8,7 @@ This course builds search and RAG piece by piece, for an invented hotel, with fr
 
 **The goal.** By the end of this course, you can build a search over a business's own documents that finds the right passage, measure how often it does with recall and mean reciprocal rank, write grounded answers that cite their sources and refuse when the documents do not answer, keep each person to the documents they may see, and keep the answers right as the documents change, all with free tools on a laptop.
 
-**How it runs.** The examples follow an invented hotel, called Harbour View Hotel, and its policies and answers to common questions. Every document, guest and price is made up, and none describes a real hotel or person. Each lesson runs on your own computer, offline and at no cost. The last lesson is an optional live step on a paid cloud service, Azure AI Search, and says what it costs before you start.
+**How it runs.** The examples follow an invented hotel, called Harbour View Hotel, and its policies and answers to common questions. Every document, guest and price is made up, and none describes a real hotel or person. Each lesson runs on your own computer, offline and at no cost. Where a lesson uses embeddings, the tests and the plain run use the course's stand-in, named as such, so they need no model and give the same numbers for everyone; `python main.py --live` uses a small free embedding model on your own computer instead, if you have set one up. The last lesson is an optional live step on a paid cloud service, Azure AI Search, and says what it costs before you start.
 
 ```text
 Start here    needs, and the part of the course that answers each one
@@ -17,7 +17,7 @@ Lessons 4-6   answers you can trust: hybrid search, grounded answers with citati
 Lessons 7-9   measuring and upkeep: metrics, documents that change, an optional live step on Azure AI Search
 ```
 
-Lesson 1 is written. Lessons 2 to 9 are planned.
+Lessons 1 to 3 are written. Lessons 4 to 9 are planned.
 
 **What you need to know first:** simple Python (functions, lists, dictionaries and loops). No maths beyond adding, multiplying and a logarithm, which lesson 1 explains.
 

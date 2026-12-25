@@ -10,7 +10,7 @@ function course({ python = false, model } = {}) {
   writeFileSync(join(root, "course.json"), JSON.stringify({ title: "A course", tracks: [{ id: "one", requires }] }));
   writeFileSync(
     join(root, "package.json"),
-    JSON.stringify({ engines: { node: ">=22.13.0" }, config: model && { localModel: model }, scripts: { ...(python && { "setup:python": "x" }), ...(model && { "local-model": "x" }) } }),
+    JSON.stringify({ engines: { node: ">=22.13.0" }, config: model && { embeddingModel: model }, scripts: { ...(python && { "setup:python": "x" }), ...(model && { "local-model": "x" }) } }),
   );
   return root;
 }

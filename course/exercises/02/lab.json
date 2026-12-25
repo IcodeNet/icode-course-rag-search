@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Free local embeddings and similarity",
+  "description": "Turn text into embeddings with a stand-in built in numpy (hashed character trigrams), rank documents by cosine similarity, and compare search by similarity with BM25 on the golden set; an optional live run uses a free embedding model through Ollama.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement char_ngrams, embed, cosine and rank_by_similarity in main.py, then run the tests."
+}

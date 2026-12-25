@@ -1,7 +1,7 @@
 name: CI
-# Small on purpose: every pull request runs it. Every lesson uses invented documents on the CPU, so the job
-# needs no API key, no model download and no network after setup. A run takes a few minutes; a newer push to the same
-# branch cancels the run in progress.
+# Small on purpose: every pull request runs it. Every lesson uses invented documents on the CPU, and the lessons'
+# tests use the course's stand-in for embeddings, so the job needs no API key, no Ollama, no model download and no
+# network after setup. A run takes a few minutes; a newer push to the same branch cancels the run in progress.
 on:
   pull_request:
   push:
@@ -57,10 +57,10 @@ jobs:
         run: |
           course/.venv/bin/ruff check .
           course/.venv/bin/ruff format --check .
-      - name: Repository tests (the shared invented documents), with no network
+      - name: Repository tests (the shared invented documents, the reference search and the model pin), with no network
         working-directory: .
         run: course/.venv/bin/python -m pytest
-      - name: Course tooling unit tests (engine pin, Python environment, Learn boxes)
+      - name: Course tooling unit tests (engine pin, Python environment, model pins, Ollama helper, Learn boxes)
         run: npm run test:tools
       - run: npm run validate
       - name: Engine acceptance (starters fail, solutions pass, learner journey)
