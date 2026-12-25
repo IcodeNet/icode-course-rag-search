@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Keyword search and BM25, by hand",
+  "description": "Turn text into words, score an invented hotel's documents with BM25 written by hand, and measure the search on a golden set of guests' questions with recall@3 and mean reciprocal rank (MRR).",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement tokenise, bm25_scores, search, recall_at_k and reciprocal_rank in main.py, then run the tests."
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "title": "RAG and semantic search, on a laptop",
+  "subtitle": "Find the right passage in a business's own documents, answer from it with citations, and measure both, with free tools.",
+  "repository": "https://github.com/IcodeNet/icode-course-rag-search",
+  "tracks": [
+    {
+      "id": "python",
+      "title": "Python",
+      "language": "Python",
+      "runtime": "python",
+      "description": "Python 3.12 or later with pytest. Lessons run on invented documents, offline, at no cost.",
+      "setup": "setup:python",
+      "doctor": "doctor:python",
+      "requires": {
+        "tool": "Python",
+        "minVersion": "3.12",
+        "installUrl": "https://www.python.org/downloads/"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "module-00-start-here",
+      "title": "Module 0 \u00b7 Start here",
+      "exercises": [
+        {
+          "id": "start-here",
+          "title": "Start here: the goal, the ideas and the path",
+          "steps": [
+            "00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-01-finding-the-right-passage",
+      "title": "Module 1 \u00b7 Finding the right passage",
+      "exercises": [
+        {
+          "id": "keyword-search-bm25",
+          "title": "Keyword search and BM25, by hand",
+          "steps": [
+            "01"
+          ]
+        }
+      ]
+    }
+  ]
+}
