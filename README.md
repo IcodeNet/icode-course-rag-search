@@ -16,18 +16,18 @@ The examples follow an invented hotel, called Harbour View Hotel, and its polici
 
 | # | Lesson | The idea | You build | Status |
 |---|---|---|---|---|
-| – | Start here | The goal, the main terms and the path | A check of which part of the course answers each need | Written |
-| 1 | Keyword search and BM25, by hand | Words, stop words and the three levers of BM25; recall@k and MRR on a golden set | BM25 in plain Python over the hotel's documents, measured on 12 guests' questions | Written |
-| 2 | Free local embeddings and similarity | Text as lists of numbers, and cosine similarity | Search by similarity with a stand-in built in numpy, measured on the same golden set and compared with BM25 | Written |
-| 3 | Chunking compared | Fixed-size pieces, overlap and sections | Three ways to cut long documents, compared on whether the answer lands whole in a chunk near the top, within a word budget | Written |
-| 4 | Hybrid search and rank fusion | Keyword and meaning search together, merged by rank | Reciprocal rank fusion, measured against each search alone | Coming next |
-| 5 | Grounded answers with citations and "I don't know" | An answer only from the passages found, with each claim cited | Answers that cite their passages, and refuse when nothing answers | Coming next |
-| 6 | Access rights in retrieval | Filtering before ranking, so nothing leaks | A search that returns only what each person may see | Coming next |
-| 7 | Retrieval and answer metrics | Measuring the search and the answer separately | A report with recall, MRR, citation checks and refusals | Coming next |
-| 8 | Keeping answers right when documents change | Adding, replacing and removing documents | An index that stays in step with its documents, and tests that prove it | Coming next |
-| 9 | Optional live step on Azure AI Search | The same search on a cloud service, with its cost shown first | The golden set measured on Azure AI Search | Coming next |
+| 0.1 | Start here | The goal, the main terms and the path | A check of which part of the course answers each need | Written |
+| 1.1 | Keyword search and BM25, by hand | Words, stop words and the three levers of BM25; recall@k and MRR on a golden set | BM25 in plain Python over the hotel's documents, measured on 12 guests' questions | Written |
+| 1.2 | Free local embeddings and similarity | Text as lists of numbers, and cosine similarity | Search by similarity with a stand-in built in numpy, measured on the same golden set and compared with BM25 | Written |
+| 1.3 | Chunking compared | Fixed-size pieces, overlap and sections | Three ways to cut long documents, compared on whether the answer lands whole in a chunk near the top, within a word budget | Written |
+| – | Hybrid search and rank fusion | Keyword and meaning search together, merged by rank | Reciprocal rank fusion, measured against each search alone | Coming next |
+| – | Grounded answers with citations and "I don't know" | An answer only from the passages found, with each claim cited | Answers that cite their passages, and refuse when nothing answers | Coming next |
+| – | Access rights in retrieval | Filtering before ranking, so nothing leaks | A search that returns only what each person may see | Coming next |
+| – | Retrieval and answer metrics | Measuring the search and the answer separately | A report with recall, MRR, citation checks and refusals | Coming next |
+| – | Keeping answers right when documents change | Adding, replacing and removing documents | An index that stays in step with its documents, and tests that prove it | Coming next |
+| – | Optional live step on Azure AI Search | The same search on a cloud service, with its cost shown first | The golden set measured on Azure AI Search | Coming next |
 
-Module 1 (lessons 1 to 3) ends with a recap step, [Recap: what we learned](course/exercises/10/README.md), which goes back over what each lesson solved and what changes in production. It has no hands-on.
+The # column is the step number that the workshop shows: the module, a dot, and the step's place in the module. Planned lessons get theirs when they are written. Each module ends with a recap step: [Module 0's](course/exercises/04/README.md) is step 0.2 and [Module 1's](course/exercises/14/README.md) is step 1.4. Each goes back over what each step solved and what changes in production, and has no hands-on.
 
 ## Where this course fits
 
@@ -51,7 +51,7 @@ None of them is required first.
 - **Python 3.12 or later**, from [python.org](https://www.python.org/downloads/).
 - **Node.js 22.13 or later**, with npm. You write Python; Node.js runs Icode Workshop.
 - **Git.**
-- **Optional: [Ollama](https://ollama.com/download)**, to try lesson 2 with a real embedding model. `npm run local-model` checks it, starts it and downloads the course's model; it shows how to install Ollama if it is missing, and installs nothing itself. The tests never need it.
+- **Optional: [Ollama](https://ollama.com/download)**, to try step 1.2 with a real embedding model. `npm run local-model` checks it, starts it and downloads the course's model; it shows how to install Ollama if it is missing, and installs nothing itself. The tests never need it.
 
 ## Start
 
@@ -73,8 +73,8 @@ Each lesson ends with a program to run yourself:
 ```sh
 cd course
 source .venv/bin/activate                          # Windows: .venv\Scripts\activate
-cd .workshop/tracks/python/playgrounds/01          # the number of the lesson
-python main.py                                     # add --live in lesson 2 to use the real embedding model, if you have set it up
+cd .workshop/tracks/python/playgrounds/11          # the step's folder: 11 for step 1.1
+python main.py                                     # add --live in step 1.2 to use the real embedding model, if you have set it up
 ```
 
 ### Run it in the cloud (GitHub Codespaces)
@@ -92,7 +92,7 @@ From `course/`:
 | `npm run help` | A set-up tutorial in the terminal: shows what is done, explains each step and gives the next command. It changes nothing |
 | `npm run setup` | Installs the engine and the Python environment |
 | `npm run doctor` | Checks the engine, Node.js, Python and the packages, and whether Ollama has the course's model (a warning only) |
-| `npm run local-model` | Optional: gets Ollama and the course's embedding model, `all-minilm:22m`, ready for lesson 2's `--live` run |
+| `npm run local-model` | Optional: gets Ollama and the course's embedding model, `all-minilm:22m`, ready for step 1.2's `--live` run |
 | `npm start` | Starts the workshop |
 | `npm run validate` | Checks the course structure and the check questions |
 | `npm test` | Checks that every starter fails and every solution passes |
