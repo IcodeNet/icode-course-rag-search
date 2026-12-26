@@ -1,4 +1,4 @@
-"""Lesson 1: keyword search with BM25, written by hand, and measured on a golden set of guests' questions.
+"""Step 1.1: keyword search with BM25, written by hand, and measured on a golden set of guests' questions.
 
 Run it with `python main.py`. It needs no model and no network. Every document and question is invented.
 """
@@ -23,8 +23,9 @@ STOP_WORDS = frozenset(
 K1 = 1.2
 B = 0.75
 
-# How many results a person, or a model, reads from the top of the list. A choice: lesson 5 puts the top three
-# passages in front of the model, so a document that is not in the top three is as good as not found.
+# How many results a person, or a model, reads from the top of the list. A choice: the planned lesson on grounded
+# answers puts the top three passages in front of the model, so a document that is not in the top three is as good as
+# not found.
 TOP_K = 3
 
 

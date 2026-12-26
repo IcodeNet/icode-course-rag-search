@@ -1,8 +1,8 @@
-"""The course's reference keyword search and its scores, for the lessons that build on lesson 1.
+"""The course's reference keyword search and its scores, for the lessons that build on step 1.1.
 
-Lesson 1 asks you to write these yourself: finish it before you read this file. Later lessons import them from here,
+Step 1.1 asks you to write these yourself: finish it before you read this file. Later lessons import them from here,
 so that each lesson works on its own idea (embeddings, chunks, fusion) on top of a keyword search that is known to
-be right. A repository test checks that this search gives the same scores on the golden set as lesson 1 describes.
+be right. A repository test checks that this search gives the same scores on the golden set as step 1.1 describes.
 """
 
 import math
@@ -15,7 +15,7 @@ STOP_WORDS = frozenset(
     "a an and are at be by can do does for from how i if in is it my of on or the there to what when who will with "
     "you your".split()
 )
-# BM25's settings: the defaults of Lucene and Azure AI Search, a widely used starting point (lesson 1 explains them).
+# BM25's settings: the defaults of Lucene and Azure AI Search, a widely used starting point (step 1.1 explains them).
 K1 = 1.2
 B = 0.75
 # How many results are read from the top. A choice: a model is given the top three passages.

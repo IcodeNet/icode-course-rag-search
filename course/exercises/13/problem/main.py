@@ -1,4 +1,4 @@
-"""Lesson 3: cut long documents into chunks in three ways, and compare them on whether the answer lands in one chunk.
+"""Step 1.3: cut long documents into chunks in three ways, and compare them on whether the answer lands in one chunk.
 
 Run it with `python main.py`. It needs no model and no network: chunks are found with the course's BM25 search.
 Every document and question is invented.
@@ -18,8 +18,9 @@ OVERLAP_WORDS = 10
 # The longest chunk that section chunking keeps; a longer section is cut into fixed-size pieces of this length. A
 # choice: the longest section of these documents, 79 words, fits, so here no section is cut.
 SECTION_MAX_WORDS = 80
-# The most words, on average, that a strategy may pass on with its top chunks. A choice: lesson 5 puts the top
-# chunks in a prompt for a small local model, which answers faster, and loses its way less, with a short prompt.
+# The most words, on average, that a strategy may pass on with its top chunks. A choice: the planned lesson on
+# grounded answers puts the top chunks in a prompt for a small local model, which answers faster, and loses its way
+# less, with a short prompt.
 WORD_BUDGET = 150
 
 

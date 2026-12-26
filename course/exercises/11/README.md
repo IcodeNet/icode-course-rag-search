@@ -29,7 +29,7 @@ score  = the sum of the weights of the question's distinct words that d contains
 
 **How a search is measured.** A golden set, `course_support/documents.py`, holds 12 guests' questions, each with the ids of the documents that answer it, chosen by a person who read every document. Eleven questions have one right document and one has two. Two scores, each from 0 to 1, say how well a search does on them:
 
-- **Recall@k** ("recall at k"): the share of a question's right documents that are in the first k results. `TOP_K` is 3, a choice: lesson 5 gives a model the top three passages, so a right document in fourth place is as good as not found. For the question with two right documents, finding one of them in the top three gives 0.5.
+- **Recall@k** ("recall at k"): the share of a question's right documents that are in the first k results. `TOP_K` is 3, a choice: the planned lesson on grounded answers gives a model the top three passages, so a right document in fourth place is as good as not found. For the question with two right documents, finding one of them in the top three gives 0.5.
 - **Reciprocal rank**: 1 divided by the place of the first right document. First place gives 1, second 0.5, third 0.33, and none found gives 0. Its average over the questions is the **mean reciprocal rank**, **MRR**. It rewards putting a right document at the very top, which is where a busy person looks.
 
 Each is averaged over the golden set. A search that scores well on one question you happened to try can still score badly on the set.
@@ -61,7 +61,7 @@ options:
 answer: Because after the stop words go, the question's words are "bring" and "dog", and no document contains either; "dogs" is a different word
 explanation: >-
   Keyword search matches words exactly. Real search engines soften this with stemming, which cuts words to a common
-  root, and lesson 2 tries search by meaning, which needs no shared word at all.
+  root, and step 1.2 tries search by meaning, which needs no shared word at all.
 ```
 
 ```question
@@ -101,7 +101,7 @@ Press **Run tests**, and use **Compare** when you are stuck.
 
 ```sh
 source .venv/bin/activate
-cd .workshop/tracks/python/playgrounds/01
+cd .workshop/tracks/python/playgrounds/11
 python main.py
 ```
 
@@ -111,4 +111,4 @@ It prints each question with its top three documents and the place of the first 
 
 ## Recap and next
 
-You turned text into words, wrote BM25 with its three levers, and measured a search on a golden set with recall@3 and MRR. Keyword search is exact, fast and easy to explain, and it misses any question that uses other words than the documents. **Next:** lesson 2 searches by meaning, with embeddings, and measures it on the same golden set.
+You turned text into words, wrote BM25 with its three levers, and measured a search on a golden set with recall@3 and MRR. Keyword search is exact, fast and easy to explain, and it misses any question that uses other words than the documents. **Next:** step 1.2 searches by meaning, with embeddings, and measures it on the same golden set.

@@ -1,4 +1,4 @@
-"""Lesson 2: search by similarity with embeddings, measured on the golden set and compared with BM25.
+"""Step 1.2: search by similarity with embeddings, measured on the golden set and compared with BM25.
 
 Run it with `python main.py` to use the course's stand-in embeddings: hashed character trigrams, worked out in
 numpy, the same on every computer, with no model needed. Run `python main.py --live` to use a real embedding model

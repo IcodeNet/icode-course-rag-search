@@ -1,4 +1,4 @@
-"""Tests for the reference keyword search that lessons 2 onwards build on."""
+"""Tests for the reference keyword search that steps 1.2 onwards build on."""
 
 import pytest
 

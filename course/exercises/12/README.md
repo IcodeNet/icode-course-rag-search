@@ -2,9 +2,9 @@
 
 ## Concept
 
-Lesson 1's keyword search missed two of the golden set's questions outright. "Can I bring my dog?" found nothing because the pets policy says "dogs", and "Will I get my money back if I cancel?" found nothing because the refunds policy says "refunded" and "cancelled". Guests do not use the documents' own words, and a search that needs them to fails exactly when it matters.
+Step 1.1's keyword search missed two of the golden set's questions outright. "Can I bring my dog?" found nothing because the pets policy says "dogs", and "Will I get my money back if I cancel?" found nothing because the refunds policy says "refunded" and "cancelled". Guests do not use the documents' own words, and a search that needs them to fails exactly when it matters.
 
-Search by **similarity** works differently. It turns every text into an **embedding**, a list of numbers, so that texts that are alike get lists that are close, and then ranks the documents by how close their list is to the question's. This lesson builds that, measures it on the same golden set as lesson 1 and compares the two searches, with numbers.
+Search by **similarity** works differently. It turns every text into an **embedding**, a list of numbers, so that texts that are alike get lists that are close, and then ranks the documents by how close their list is to the question's. This lesson builds that, measures it on the same golden set as step 1.1 and compares the two searches, with numbers.
 
 ## Theory
 
@@ -14,13 +14,13 @@ Search by **similarity** works differently. It turns every text into an **embedd
 
 **The course's stand-in for a model.** The tests, and `python main.py`, use no model, so that they run offline, on every computer, with the same numbers. They use a **stand-in** that you write in `embed`, and it is honest about what it is: it compares spelling, not meaning.
 
-1. Each word of `tokenise(text)` (lesson 1's words, without the stop words) is marked as `<dog>` and cut into **character trigrams**, pieces of three letters: `<do`, `dog`, `og>`. `NGRAM` is 3, a choice.
+1. Each word of `tokenise(text)` (step 1.1's words, without the stop words) is marked as `<dog>` and cut into **character trigrams**, pieces of three letters: `<do`, `dog`, `og>`. `NGRAM` is 3, a choice.
 2. Each piece is counted in one of `DIMENSIONS` (1,024) slots. Which slot is decided by a **hash**, a function that turns any text into a number, always the same number for the same text: here [`zlib.crc32`](https://docs.python.org/3/library/zlib.html#zlib.crc32), and the remainder after dividing by 1,024. Python's own `hash()` will not do, because it changes each time Python starts. Two different pieces can land in the same slot, a **collision**; with this few pieces and this many slots, collisions are rare and only blur the numbers a little. This trick is called **feature hashing**.
 3. The counts are divided by the vector's length, so every embedding has length 1.
 
 So "dog" and "dogs" share two pieces (`<do` and `dog`) of three and four, and their cosine is 2 / (√3 × √4) ≈ **0.577**. The tests check it. "Money back" and "refunded" share no piece, so for the stand-in they have nothing in common. A real model is needed for that.
 
-**Search by similarity always answers.** Keyword search returns nothing when no word matches. Similarity search ranks every document, so the top one is merely the closest, however far that is. That matters for lesson 5, where an answer must say "I don't know" when the closest document is not close enough.
+**Search by similarity always answers.** Keyword search returns nothing when no word matches. Similarity search ranks every document, so the top one is merely the closest, however far that is. That matters for the planned lesson on grounded answers, where an answer must say "I don't know" when the closest document is not close enough.
 
 **Two ways to run this lesson.** Read this before you run anything:
 
@@ -79,7 +79,7 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` gives you `ollama_embed`, which asks Ollama for embeddings, `semantic_search`, which embeds every document once and ranks them for each question, and the settings, each named and explained. It imports lesson 1's search and scores from `course_support`. Write four functions, and read `test_main.py` first, because the tests are the specification:
+`main.py` gives you `ollama_embed`, which asks Ollama for embeddings, `semantic_search`, which embeds every document once and ranks them for each question, and the settings, each named and explained. It imports step 1.1's search and scores from `course_support`. Write four functions, and read `test_main.py` first, because the tests are the specification:
 
 - `char_ngrams(word, n)`: the marked pieces of a word, in order. A slice `marked[i : i + n]` takes one piece.
 - `embed(text, dimensions)`: the stand-in embedding. Start from `np.zeros(dimensions)`, add 1 at each piece's slot, then divide by `np.linalg.norm(vector)` unless it is 0.
@@ -92,7 +92,7 @@ Press **Run tests**, and use **Compare** when you are stuck.
 
 ```sh
 source .venv/bin/activate
-cd .workshop/tracks/python/playgrounds/02
+cd .workshop/tracks/python/playgrounds/12
 python main.py
 ```
 
@@ -102,4 +102,4 @@ The first line says the embeddings come from the stand-in. Then it lists the que
 
 ## Recap and next
 
-You turned text into vectors, compared them with cosine similarity, and measured search by similarity on the same golden set as keyword search. The stand-in shows the mechanics and is honest that it compares spelling; a real embedding model compares meaning, and only measuring it tells you how well. **Next:** lesson 3 cuts long documents into chunks, and compares three ways of doing it.
+You turned text into vectors, compared them with cosine similarity, and measured search by similarity on the same golden set as keyword search. The stand-in shows the mechanics and is honest that it compares spelling; a real embedding model compares meaning, and only measuring it tells you how well. **Next:** step 1.3 cuts long documents into chunks, and compares three ways of doing it.

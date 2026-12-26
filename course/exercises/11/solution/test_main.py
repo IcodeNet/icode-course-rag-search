@@ -1,4 +1,4 @@
-"""Tests for lesson 1. They use the invented documents and golden set only, and need no model and no network."""
+"""Tests for step 1.1. They use the invented documents and golden set only, and need no model and no network."""
 
 import math
 

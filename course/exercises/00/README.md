@@ -11,15 +11,15 @@ This course builds search and RAG piece by piece, for an invented hotel, with fr
 **How it runs.** The examples follow an invented hotel, called Harbour View Hotel, and its policies and answers to common questions. Every document, guest and price is made up, and none describes a real hotel or person. Each lesson runs on your own computer, offline and at no cost. Where a lesson uses embeddings, the tests and the plain run use the course's stand-in, named as such, so they need no model and give the same numbers for everyone; `python main.py --live` uses a small free embedding model on your own computer instead, if you have set one up. The last lesson is an optional live step on a paid cloud service, Azure AI Search, and says what it costs before you start.
 
 ```text
-Start here    needs, and the part of the course that answers each one
-Lessons 1-3   finding the right passage: keyword search and BM25, embeddings, chunking
-Lessons 4-6   answers you can trust: hybrid search, grounded answers with citations, access rights
-Lessons 7-9   measuring and upkeep: metrics, documents that change, an optional live step on Azure AI Search
+Module 0      start here: needs, and the part of the course that answers each one
+Module 1      finding the right passage: keyword search and BM25, embeddings, chunking
+Module 2      answers you can trust: hybrid search, grounded answers with citations, access rights
+Module 3      measuring and upkeep: metrics, documents that change, an optional live step on Azure AI Search
 ```
 
-Lessons 1 to 3 are written. Lessons 4 to 9 are planned.
+Modules 0 and 1 are written. Modules 2 and 3 are planned.
 
-**What you need to know first:** simple Python (functions, lists, dictionaries and loops). No maths beyond adding, multiplying and a logarithm, which lesson 1 explains.
+**What you need to know first:** simple Python (functions, lists, dictionaries and loops). No maths beyond adding, multiplying and a logarithm, which step 1.1 explains.
 
 **New to Icode Workshop?** Watch how it works before you go on: the [short video](https://cdn.jsdelivr.net/gh/IcodeNet/Icode-workshop@bd0797be1fec09676fd2e42664b6fc4026d1062d/docs/video/workshop-how-it-works-90s.mp4) (1 minute 24 seconds) or the [full tour](https://cdn.jsdelivr.net/gh/IcodeNet/Icode-workshop@bd0797be1fec09676fd2e42664b6fc4026d1062d/docs/video/workshop-how-it-works-3min.mp4) (3 minutes 20 seconds). Both show how to read a lesson, run the tests, reset your code and compare it with the solution. They are filmed in another iCode course, so the lessons look different and the buttons are the same. The voice is AI-generated, and [captions](https://github.com/IcodeNet/Icode-workshop/tree/main/docs/video) are available.
 
@@ -27,9 +27,9 @@ Lessons 1 to 3 are written. Lessons 4 to 9 are planned.
 
 The course answers three kinds of need:
 
-- **Search:** finding the documents, or the passages inside them, that answer a question. Lessons 1 to 4 build it, and lesson 6 keeps each person to what they may see.
-- **Grounded answers:** an answer written from the documents found, naming its sources, and "I don't know" when they do not answer. Lesson 5 builds it.
-- **Measuring and upkeep:** numbers that show search and answers are right, and the work that keeps them right when documents change. Every lesson measures; lessons 7 and 8 go further.
+- **Search:** finding the documents, or the passages inside them, that answer a question. Module 1 and the planned lesson on hybrid search build it, and the planned lesson on access rights keeps each person to what they may see.
+- **Grounded answers:** an answer written from the documents found, naming its sources, and "I don't know" when they do not answer. The planned lesson on grounded answers builds it.
+- **Measuring and upkeep:** numbers that show search and answers are right, and the work that keeps them right when documents change. Every lesson measures; the planned lessons of Module 3 go further.
 
 **The main terms.** These come up in every lesson.
 
@@ -37,7 +37,7 @@ The course answers three kinds of need:
 |---|---|---|
 | Retrieval | Finding, among many documents, the few that answer a question | Finding the pets policy for "Can I bring my dog?" |
 | Keyword search | Search that matches the words of the question with the words of the documents | "parking" finds the document called "Car parking" |
-| BM25 | A formula that scores how well a document's words match a question's words; lesson 1 writes it | The parking policy scores highest for "How much does parking cost?" |
+| BM25 | A formula that scores how well a document's words match a question's words; step 1.1 writes it | The parking policy scores highest for "How much does parking cost?" |
 | Embedding | A list of numbers that stands for a piece of text, made so that texts with similar meaning get similar numbers | "money back" and "refund" get lists of numbers that are close |
 | Semantic search | Search by meaning: compare the question's embedding with each document's | "Will I get my money back?" finds the refunds policy, with no word in common |
 | Chunk | A piece of a long document, small enough to search and to give to a model | One section of the guest handbook |
@@ -79,8 +79,8 @@ options:
   - Measuring and upkeep, because refunds are about money
 answer: Grounded answers, because the need is for an answer written from the documents, naming its source
 explanation: >-
-  Search finds the refunds policy; a grounded answer is the reply written from it, with the policy cited. Lesson 5
-  builds it, on top of the search of lessons 1 to 4.
+  Search finds the refunds policy; a grounded answer is the reply written from it, with the policy cited. The planned
+  lesson on grounded answers builds it, on top of the search of Module 1 and hybrid search.
 ```
 
 ```question
@@ -92,7 +92,7 @@ options:
   - Because the policy is too long
 answer: Because keyword search matches words exactly, and "dog" is not the same word as "dogs"
 explanation: >-
-  Lesson 1 shows this miss happening. Lesson 2 compares search by embeddings, which can match "dog" with "dogs" and
+  Step 1.1 shows this miss happening. Step 1.2 compares search by embeddings, which can match "dog" with "dogs" and
   "money back" with "refund".
 ```
 
@@ -135,8 +135,8 @@ cd .workshop/tracks/python/playgrounds/00
 python main.py
 ```
 
-On Windows, activate with `.venv\Scripts\activate`. Each part gets two needs. **Experiment:** add the need `"Make sure the night porter cannot find the staff pay policy"` to `NEEDS`, asking for `"find the documents that answer a question"`, and run it again. It is search, and lesson 6 builds it: a search that only returns what each person may see.
+On Windows, activate with `.venv\Scripts\activate`. Each part gets two needs. **Experiment:** add the need `"Make sure the night porter cannot find the staff pay policy"` to `NEEDS`, asking for `"find the documents that answer a question"`, and run it again. It is search, and the planned lesson on access rights builds it: a search that only returns what each person may see.
 
 ## Recap and next
 
-You know the goal of the course, the main terms and where it sits on the path, and you can tell which part of the course answers a need. **Next:** lesson 1 writes keyword search by hand, with BM25, and measures it on a golden set of guests' questions.
+You know the goal of the course, the main terms and where it sits on the path, and you can tell which part of the course answers a need. **Next:** the Module 0 recap, then step 1.1, which writes keyword search by hand, with BM25, and measures it on a golden set of guests' questions.

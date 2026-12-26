@@ -1,4 +1,4 @@
-"""Tests for lesson 2. They use the invented documents and the stand-in embeddings only, and need no model."""
+"""Tests for step 1.2. They use the invented documents and the stand-in embeddings only, and need no model."""
 
 import zlib
 

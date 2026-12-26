@@ -1,4 +1,4 @@
-"""Harbour View Hotel's long documents: the guest handbook, the spa guide and the events guide, for lesson 3.
+"""Harbour View Hotel's long documents: the guest handbook, the spa guide and the events guide, for step 1.3.
 
 Each document is plain text in sections. A section starts with a heading line that begins with "## ", and its
 paragraphs follow, with a blank line between paragraphs. Everything in them is invented: Harbour View Hotel is not a

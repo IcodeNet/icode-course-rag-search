@@ -30,6 +30,13 @@
           "steps": [
             "00"
           ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "04"
+          ]
         }
       ]
     },
@@ -41,28 +48,28 @@
           "id": "keyword-search-bm25",
           "title": "Keyword search and BM25, by hand",
           "steps": [
-            "01"
+            "11"
           ]
         },
         {
           "id": "local-embeddings",
           "title": "Free local embeddings and similarity",
           "steps": [
-            "02"
+            "12"
           ]
         },
         {
           "id": "chunking-compared",
           "title": "Chunking compared",
           "steps": [
-            "03"
+            "13"
           ]
         },
         {
           "id": "module-recap",
           "title": "Recap: what we learned",
           "steps": [
-            "10"
+            "14"
           ]
         }
       ]

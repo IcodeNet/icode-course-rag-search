@@ -2,7 +2,7 @@
 
 ## Concept
 
-The hotel's policies in lessons 1 and 2 were a few sentences each. Its other documents are longer: a guest handbook of 254 words, a spa guide and an events guide. Searching them whole finds the right document, and then hands over far more than the answer: a model given the whole handbook to answer "How much is the deposit?" has to find one sentence among about twenty, and reads all of them on every request. So long documents are cut into **chunks**, pieces small enough to point at one answer, and search runs over the chunks.
+The hotel's policies in steps 1.1 and 1.2 were a few sentences each. Its other documents are longer: a guest handbook of 254 words, a spa guide and an events guide. Searching them whole finds the right document, and then hands over far more than the answer: a model given the whole handbook to answer "How much is the deposit?" has to find one sentence among about twenty, and reads all of them on every request. So long documents are cut into **chunks**, pieces small enough to point at one answer, and search runs over the chunks.
 
 Where you cut matters. Cut in the middle of the answer, and no chunk holds it whole: the search can find the right place and still pass on half a sentence. This lesson cuts the same three documents in three ways, plus not at all, and compares them with numbers.
 
@@ -17,13 +17,13 @@ Where you cut matters. Cut in the middle of the answer, and no chunk holds it wh
 
 Fixed sizes count **words**. Real systems often count **tokens**, the pieces of words that a model reads, which are a little more numerous than words; words are a close enough stand-in to compare chunking strategies on the same text.
 
-**What is measured.** `course_support/handbook.py` holds 12 questions, each with the exact words of its answer as they stand in one document: for "How much does a late check-out cost?", the answer is "A late check-out until 1 pm costs £20". A chunk **contains** an answer when it holds those words whole and in order, ignoring capital letters and line breaks. For each strategy, the course's BM25 search (lesson 1's, in `course_support/retrieval.py`) ranks the chunks for each question, and `measure` reports three numbers:
+**What is measured.** `course_support/handbook.py` holds 12 questions, each with the exact words of its answer as they stand in one document: for "How much does a late check-out cost?", the answer is "A late check-out until 1 pm costs £20". A chunk **contains** an answer when it holds those words whole and in order, ignoring capital letters and line breaks. For each strategy, the course's BM25 search (step 1.1's, in `course_support/retrieval.py`) ranks the chunks for each question, and `measure` reports three numbers:
 
 - **In first:** the share of questions whose first chunk contains the answer.
-- **In top 3:** the share whose top three chunks include one that contains it. Three, `TOP_K`, is how many chunks lesson 5 passes to a model.
+- **In top 3:** the share whose top three chunks include one that contains it. Three, `TOP_K`, is how many chunks the planned lesson on grounded answers passes to a model.
 - **Words sent:** the average number of words in those top three chunks, which is what a model would have to read.
 
-**A rule for choosing, written down first.** `choose` keeps the strategy with the highest "in top 3" rate whose words sent are within `WORD_BUDGET`, 150 words, a choice: lesson 5 passes the chunks to a small local model, which answers faster, and loses its way less, with a short prompt. When two rates are equal, fewer words win. A strategy over the budget is out, however well it finds answers.
+**A rule for choosing, written down first.** `choose` keeps the strategy with the highest "in top 3" rate whose words sent are within `WORD_BUDGET`, 150 words, a choice: the planned lesson on grounded answers passes the chunks to a small local model, which answers faster, and loses its way less, with a short prompt. When two rates are equal, fewer words win. A strategy over the budget is out, however well it finds answers.
 
 ## Check questions
 
@@ -91,7 +91,7 @@ Press **Run tests**, and use **Compare** when you are stuck.
 
 ```sh
 source .venv/bin/activate
-cd .workshop/tracks/python/playgrounds/03
+cd .workshop/tracks/python/playgrounds/13
 python main.py
 ```
 
@@ -110,4 +110,4 @@ and keeps **fixed 30 words, overlap 10**: every answer in the top three, in 84 w
 
 ## Recap and next
 
-You cut long documents into chunks in three ways, measured whether each question's answer lands whole in a chunk near the top, and counted what each strategy passes on. The best strategy depends on how many chunks are used, so the rule and its budget come first. **Next:** the Module 1 recap brings lessons 1 to 3 together.
+You cut long documents into chunks in three ways, measured whether each question's answer lands whole in a chunk near the top, and counted what each strategy passes on. The best strategy depends on how many chunks are used, so the rule and its budget come first. **Next:** the Module 1 recap brings steps 1.1 to 1.3 together.

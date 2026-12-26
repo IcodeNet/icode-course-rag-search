@@ -1,4 +1,4 @@
-"""Tests for lesson 3. They use the invented long documents only, and need no model and no network."""
+"""Tests for step 1.3. They use the invented long documents only, and need no model and no network."""
 
 import pytest
 
